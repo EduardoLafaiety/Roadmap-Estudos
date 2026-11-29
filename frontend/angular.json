@@ -73,6 +73,16 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "outputHashing": "all",
+              "baseHref": "/roadmap-estudos/",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/app.config.ts",
+                  "with": "src/app/app.config.demo.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

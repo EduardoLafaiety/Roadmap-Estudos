@@ -5,6 +5,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, Segoe UI, Roboto, sans-serif; background: var(--fundo); color: var(--texto); }
 a { color: var(--cor); text-decoration: none; }
+.demo { background: #fff4d6; color: #6b4e00; text-align: center; padding: 6px 12px; font-size: 13px; border-bottom: 1px solid #f0dca0; }
 .topo { display: flex; gap: 24px; align-items: center; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--borda); }
 .topo .marca { font-weight: 700; font-size: 18px; color: var(--texto); }
 .topo nav { display: flex; gap: 16px; flex: 1; }
