@@ -1,0 +1,9 @@
+app:
+  admin:
+    senha: ${ADMIN_SENHA:}     # em producao so cria admin se a variavel for definida
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/roadmap}
+    username: ${DB_USER:roadmap}
+    password: ${DB_PASSWORD:roadmap}

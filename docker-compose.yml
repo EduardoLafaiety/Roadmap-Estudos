@@ -1,0 +1,40 @@
+# Sobe o sistema inteiro:  docker compose up --build
+# Acesse: http://localhost:4200  (app)  |  http://localhost:8080/swagger-ui.html  (API)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: roadmap
+      POSTGRES_USER: roadmap
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-roadmap}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # dados sobrevivem a recriacao do container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roadmap"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy           # so inicia quando o banco estiver pronto
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/roadmap
+      DB_USER: roadmap
+      DB_PASSWORD: ${DB_PASSWORD:-roadmap}
+      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-em-producao-com-32-bytes-ou-mais}
+      ADMIN_SENHA: ${ADMIN_SENHA:-Admin@12345}
+      CORS_ORIGENS: http://localhost:4200
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  pgdata:

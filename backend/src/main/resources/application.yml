@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: roadmap-estudos
+  threads:
+    virtual:
+      enabled: true          # Java 21: Virtual Threads (Project Loom)
+  datasource:
+    url: jdbc:h2:mem:roadmap;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate     # o schema vem do Flyway; o Hibernate so confere
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:troque-este-segredo-em-producao-com-32-bytes-ou-mais}
+    expiracao-minutos: 120
+  admin:
+    email: ${ADMIN_EMAIL:admin@roadmap.dev}
+    senha: ${ADMIN_SENHA:Admin@12345}   # SO PARA DESENVOLVIMENTO. Em producao defina ADMIN_SENHA.
+  cors:
+    origens: ${CORS_ORIGENS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
