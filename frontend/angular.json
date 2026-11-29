@@ -76,7 +76,7 @@
             },
             "demo": {
               "outputHashing": "all",
-              "baseHref": "/roadmap-estudos/",
+              "baseHref": "/Roadmap-Estudos/",
               "fileReplacements": [
                 {
                   "replace": "src/app/app.config.ts",
